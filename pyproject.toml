@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "holograph"
 version = "0.1.0"
-description = "Turn a Markdown / LaTeX homework solution into handwriting: an iPad-style PDF or a photo of paper, written stroke by stroke from pen trajectories."
+description = "Turn a Markdown / LaTeX homework solution, formulas and TikZ figures included, into handwriting: an iPad-style PDF or a photo of paper, written stroke by stroke from pen trajectories."
 readme = "README.md"
 requires-python = ">=3.10"
 # The code is MIT. The preset hands and symbol glyphs (holograph download) are CC BY-NC-SA 4.0 and come from

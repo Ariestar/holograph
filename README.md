@@ -1,7 +1,8 @@
 <h1 align="center">Holograph</h1>
 
 <p align="center"><b>Type it in LaTeX. Hand it in handwritten.</b><br>
-Markdown / LaTeX solutions → homework that looks written by hand: an iPad-style PDF, or a photo of real paper.</p>
+Write the solution in Markdown and LaTeX, figures included. Get it back written by hand:<br>
+formulas, text and figures alike, as an iPad-style PDF or a photo of real paper.</p>
 
 <p align="center">
 <a href="LICENSE"><img alt="code: MIT" src="https://img.shields.io/badge/code-MIT-1f6feb"></a>
@@ -12,15 +13,16 @@ Markdown / LaTeX solutions → homework that looks written by hand: an iPad-styl
 </p>
 
 <p align="center"><img src="docs/assets/writing.gif" width="760" alt="One solution written out stroke by stroke in three of the preset hands"></p>
+<p align="center"><img src="docs/assets/figure.gif" width="560" alt="A force diagram written in TikZ, drawn stroke by stroke"></p>
 
 [中文说明](#中文说明) · [Project page with live demos](https://blog.oppenheimer123.xyz/projects/holograph/)
 
 > ⭐ If Holograph saves you some time, please **star the repository**. It is how other students find it, and it keeps me working on it.
 
-- **Real layout.** Formulas, tables and numbering are typeset by XeLaTeX; handwriting replaces the glyphs, never their positions.
+- **Formulas, laid out by TeX.** XeLaTeX sets every formula, table and number; the handwriting replaces each glyph and keeps it where TeX put it.
+- **Figures, drawn by hand.** Force diagrams, circuits, function plots, 3D surfaces, graphs, commutative diagrams and reaction schemes you write in TikZ, pgfplots, circuitikz, tikz-cd or chemfig are drawn line by line, every label in the same hand. A whole amplifier circuit is fine. Freehand, or as if with a ruler.
 - **Real strokes.** Every glyph is a pen trajectory with stroke order, joins and width, not a font. The same character comes out different every time.
-- **One hand.** Chinese, English, digits and math are written in one consistent hand: 15 preset hands, or your own.
-- **Figures too.** TikZ, pgfplots, circuitikz, tikz-cd and chemfig figures (force diagrams, circuits, plots, structural formulas) are redrawn by hand.
+- **One hand.** Chinese, English, digits, math and figure labels are written in one consistent hand: 15 preset hands, or your own.
 - **Any output.** Vector PDF or PNG like an iPad notes export; or a photo, a scan-app capture or a flatbed scan, on 26 paper templates with 4 pens.
 - **CPU only** for the preset hands. A GPU is needed only to build your own hand.
 
@@ -40,6 +42,12 @@ You get `out/prob.pdf` (vector strokes, like an iPad export) and `out/prob_1_pho
 
 `tests/courses/` has twenty example homeworks (calculus, linear algebra, probability, physics, chemistry, circuits, …) in Markdown and LaTeX.
 
+## Figures, drawn by hand
+
+<p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn common-emitter amplifier, instrumentation amplifier, 3D saddle surface, weighted graph, snake lemma and reaction scheme"></p>
+
+Force diagrams, whole amplifier circuits, 3D surfaces, graphs, commutative diagrams and reaction schemes written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** in your solution are laid out by TeX and redrawn stroke by stroke, every label in the same hand. The figures above were drawn straight from [tests/figures/showcase_zh.md](tests/figures/showcase_zh.md). Draw them freehand (default) or as if with a ruler (`--figure-style ruler`). Pasted images (`![](plot.png)`) go on the page as they are.
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.gif" width="760" alt="TeX boxes, then handwritten glyphs, then the hand's own layout"></p>
@@ -57,14 +65,6 @@ More in [docs/how-it-works.md](docs/how-it-works.md).
 <p align="center"><img src="docs/assets/hands.jpg" width="860" alt="The same solution in six of the preset hands"></p>
 
 Switch the hand with `--hand`: from `neatest` to `hurried`, `round`, `slanted`, `cursive`, `big`, `small` and more (`holograph hands` lists all fifteen). Each is a blend of several writers, so none is a real person's handwriting. Or [build your own](#your-own-hand) from homework you wrote on an iPad.
-
-## It draws the figures, too
-
-<p align="center"><img src="docs/assets/figure.gif" width="640" alt="Two blocks over a pulley on an incline, with their forces, drawn stroke by stroke from TikZ"></p>
-
-<p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn common-emitter amplifier, instrumentation amplifier, 3D saddle surface, weighted graph, snake lemma and reaction scheme"></p>
-
-Force diagrams, whole amplifier circuits, 3D surfaces, graphs, commutative diagrams and reaction schemes written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** in your solution are laid out by TeX and redrawn stroke by stroke, every label in the same hand. The figures above were drawn straight from [tests/figures/showcase_zh.md](tests/figures/showcase_zh.md). Draw them freehand (default) or as if with a ruler (`--figure-style ruler`). Pasted images (`![](plot.png)`) go on the page as they are.
 
 ## Why not a handwriting font?
 
@@ -150,14 +150,14 @@ Built on [SDT](https://github.com/dailenson/SDT) (Dai et al., CVPR 2023), [MathW
 
 ## 中文说明
 
-**Holograph**：把用 Markdown + LaTeX（或 `.tex`）写好的作业解答，自动写成手写的样子：像 iPad 导出的 PDF，或者像拍真纸的照片、扫描件。
+**Holograph**：用 Markdown + LaTeX（或 `.tex`）写好的作业解答，连公式带图，自动写成手写的样子：像 iPad 导出的 PDF，或者像拍真纸的照片、扫描件。
 
 > ⭐ 觉得有用的话，请点右上角的 **Star**。别的同学能因此搜到它，我也更有动力接着改。
 
 - 公式、表格、编号由真正的 XeLaTeX 排版，手写只替换字形，不改位置。
+- **图也一笔一笔画出来**：解答里用 TikZ、pgfplots、circuitikz、tikz-cd、chemfig 写的受力图、电路图、函数图、三维曲面、带权图、交换图、反应方程式，都会手绘出来，标注也是同一只手。整张放大电路、蛇引理这种大图也行，源码见 `tests/figures/showcase_zh.md`。默认徒手画，加 `--figure-style ruler` 就像用了尺子。
 - 每个字都是一段笔尖轨迹，不是字体；同一个字每次写得都不一样。
-- 中文、英文、数字、公式出自同一只手：15 套预设字迹随 `--hand` 切换（最工整、工整、圆润、右斜、连笔、潦草、字大、字小……），也可以建自己的。
-- **图也能画**：解答里用 TikZ、pgfplots、circuitikz、tikz-cd、chemfig 写的受力图、电路图、函数图、树、结构式，会一笔一笔手绘出来，标注也是同一只手，整张放大电路、三维曲面、蛇引理这种大图也行（源码见 `tests/figures/showcase_zh.md`）；`--figure-style ruler` 画成像用了尺子。
+- 中文、英文、数字、公式、图里的标注出自同一只手：15 套预设字迹随 `--hand` 切换（最工整、工整、圆润、右斜、连笔、潦草、字大、字小……），也可以建自己的。
 - 26 种纸张、4 种笔，照片可调桌面、光照、卷边和折痕；用预设字迹只需要 CPU。
 
 **上手**（需要 Python 3.10+ 和 XeLaTeX：TeX Live 或 MacTeX）：
