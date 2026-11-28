@@ -1,8 +1,8 @@
 <h1 align="center">Holograph</h1>
 
-<p align="center"><b>Type it in LaTeX. Hand it in handwritten.</b><br>
-Write the solution in Markdown and LaTeX, figures included. Get it back written by hand:<br>
-formulas, text and figures alike, as an iPad-style PDF or a photo of real paper.</p>
+<p align="center"><b>Render Markdown / LaTeX solutions as handwriting.</b><br>
+Text, formulas and TikZ figures are written from pen trajectories,<br>
+output as an iPad-style PDF or a photo of paper.</p>
 
 <p align="center">
 <a href="LICENSE"><img alt="code: MIT" src="https://img.shields.io/badge/code-MIT-1f6feb"></a>
@@ -17,14 +17,14 @@ formulas, text and figures alike, as an iPad-style PDF or a photo of real paper.
 
 [中文说明](#中文说明) · [Project page with live demos](https://blog.oppenheimer123.xyz/projects/holograph/)
 
-> ⭐ If Holograph saves you some time, please **star the repository**. It is how other students find it, and it keeps me working on it.
+> ⭐ If Holograph is useful to you, please **star the repository**; it helps others find it.
 
-- **Formulas, laid out by TeX.** XeLaTeX sets every formula, table and number; the handwriting replaces each glyph and keeps it where TeX put it.
-- **Figures, drawn by hand.** Force diagrams, circuits, function plots, 3D surfaces, graphs, commutative diagrams and reaction schemes you write in TikZ, pgfplots, circuitikz, tikz-cd or chemfig are drawn line by line, every label in the same hand. A whole amplifier circuit is fine. Freehand, or as if with a ruler.
-- **Real strokes.** Every glyph is a pen trajectory with stroke order, joins and width, not a font. The same character comes out different every time.
-- **One hand.** Chinese, English, digits, math and figure labels are written in one consistent hand: 15 preset hands, or your own.
-- **Any output.** Vector PDF or PNG like an iPad notes export; or a photo, a scan-app capture or a flatbed scan, on 26 paper templates with 4 pens.
-- **CPU only** for the preset hands. A GPU is needed only to build your own hand.
+- **Formulas**: XeLaTeX typesets every formula, table and number. Handwriting replaces each glyph and keeps the position TeX assigned.
+- **Figures**: TikZ, pgfplots, circuitikz, tikz-cd and chemfig figures (force diagrams, circuits, plots, 3D surfaces, graphs, commutative diagrams, reaction schemes) are redrawn as freehand strokes, with labels in the same hand. Straight lines can optionally be ruler-straight.
+- **Strokes**: every glyph is a pen trajectory with stroke order, joins and width, not a font glyph. Repeated characters use different drafts.
+- **Consistency**: Chinese, English, digits, math and figure labels share one hand: one of 15 presets, or a profile built from your own handwriting.
+- **Output**: vector PDF or PNG in the style of an iPad notes export, or a photo, scan-app capture or flatbed scan; 26 paper templates, 4 pen types.
+- **Requirements**: preset hands run on CPU. A GPU is needed only to build your own hand.
 
 ## Quick start
 
@@ -42,11 +42,11 @@ You get `out/prob.pdf` (vector strokes, like an iPad export) and `out/prob_1_pho
 
 `tests/courses/` has twenty example homeworks (calculus, linear algebra, probability, physics, chemistry, circuits, …) in Markdown and LaTeX.
 
-## Figures, drawn by hand
+## Figures
 
 <p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn common-emitter amplifier, instrumentation amplifier, 3D saddle surface, weighted graph, snake lemma and reaction scheme"></p>
 
-Force diagrams, whole amplifier circuits, 3D surfaces, graphs, commutative diagrams and reaction schemes written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** in your solution are laid out by TeX and redrawn stroke by stroke, every label in the same hand. The figures above were drawn straight from [tests/figures/showcase_zh.md](tests/figures/showcase_zh.md). Draw them freehand (default) or as if with a ruler (`--figure-style ruler`). Pasted images (`![](plot.png)`) go on the page as they are.
+Figures written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** are compiled by XeLaTeX. Each vector path is resampled and redrawn as a freehand stroke; labels are written by the same formula writer as the text. The figures above were generated from [tests/figures/showcase_zh.md](tests/figures/showcase_zh.md). The default style is freehand; `--figure-style ruler` keeps straight lines straight. Embedded images (`![](plot.png)`) are placed on the page unchanged.
 
 ## How it works
 
@@ -60,17 +60,17 @@ Force diagrams, whole amplifier circuits, 3D surfaces, graphs, commutative diagr
 
 More in [docs/how-it-works.md](docs/how-it-works.md).
 
-## Fifteen hands, or yours
+## Preset hands
 
 <p align="center"><img src="docs/assets/hands.jpg" width="860" alt="The same solution in six of the preset hands"></p>
 
-Switch the hand with `--hand`: from `neatest` to `hurried`, `round`, `slanted`, `cursive`, `big`, `small` and more (`holograph hands` lists all fifteen). Each is a blend of several writers, so none is a real person's handwriting. Or [build your own](#your-own-hand) from homework you wrote on an iPad.
+Select a hand with `--hand`: `neatest`, `hurried`, `round`, `slanted`, `cursive`, `big`, `small` and others (`holograph hands` lists all fifteen). Each preset blends several writers and is checked not to match any one of them. You can also [build your own](#your-own-hand) from homework written on an iPad.
 
 ## Why not a handwriting font?
 
 <p align="center"><img src="docs/assets/comparison.png" width="820" alt="Printed, a handwriting font, font + jitter, and Holograph"></p>
 
-A font gives you the same glyph every time and leaves the math printed. Bending a font's strokes with noise helps a little, but the shapes are still the font's. Holograph writes with pen trajectories, so every 的 and every *x* is a new draft, and the formulas are in the same hand as the text.
+A handwriting font repeats the same glyph and leaves the math printed. Adding noise to a font's strokes changes them only slightly; the shapes remain the font's. Holograph uses pen trajectories, so each 的 and each *x* is a separate draft, and formulas are in the same hand as the text.
 
 ## Usage
 
@@ -150,15 +150,15 @@ Built on [SDT](https://github.com/dailenson/SDT) (Dai et al., CVPR 2023), [MathW
 
 ## 中文说明
 
-**Holograph**：用 Markdown + LaTeX（或 `.tex`）写好的作业解答，连公式带图，自动写成手写的样子：像 iPad 导出的 PDF，或者像拍真纸的照片、扫描件。
+**Holograph** 把 Markdown + LaTeX（或 `.tex`）写的解答渲染成手写稿，包括公式和图。输出为 iPad 风格的 PDF，或纸张照片、扫描件。
 
-> ⭐ 觉得有用的话，请点右上角的 **Star**。别的同学能因此搜到它，我也更有动力接着改。
+> ⭐ 如果对你有用，欢迎点右上角的 **Star**，方便其他人找到这个项目。
 
-- 公式、表格、编号由真正的 XeLaTeX 排版，手写只替换字形，不改位置。
-- **图也一笔一笔画出来**：解答里用 TikZ、pgfplots、circuitikz、tikz-cd、chemfig 写的受力图、电路图、函数图、三维曲面、带权图、交换图、反应方程式，都会手绘出来，标注也是同一只手。整张放大电路、蛇引理这种大图也行，源码见 `tests/figures/showcase_zh.md`。默认徒手画，加 `--figure-style ruler` 就像用了尺子。
-- 每个字都是一段笔尖轨迹，不是字体；同一个字每次写得都不一样。
-- 中文、英文、数字、公式、图里的标注出自同一只手：15 套预设字迹随 `--hand` 切换（最工整、工整、圆润、右斜、连笔、潦草、字大、字小……），也可以建自己的。
-- 26 种纸张、4 种笔，照片可调桌面、光照、卷边和折痕；用预设字迹只需要 CPU。
+- **公式**：公式、表格、编号由 XeLaTeX 排版，手写只替换字形，不改变位置。
+- **图**：TikZ、pgfplots、circuitikz、tikz-cd、chemfig 编写的图（受力图、电路图、函数图、三维曲面、带权图、交换图、反应方程式）重绘为手画笔画，标注使用同一套字迹。示例源码见 `tests/figures/showcase_zh.md`。默认徒手风格，`--figure-style ruler` 时直线保持笔直。
+- **笔迹**：每个字形都是笔迹轨迹，不是字体；重复出现的字取不同的稿。
+- **字迹一致**：中文、英文、数字、公式和图中标注使用同一套字迹。15 套预设用 `--hand` 切换（最工整、工整、圆润、右斜、连笔、潦草、字大、字小等），也可以用自己的字迹建档。
+- **输出**：26 种纸张、4 种笔；照片可设置纸张、光照、卷边和折痕。预设字迹只需要 CPU。
 
 **上手**（需要 Python 3.10+ 和 XeLaTeX：TeX Live 或 MacTeX）：
 
@@ -172,12 +172,12 @@ holograph render tests/courses/prob_zh.md --hand preset:neat --look pdf photo --
 - `holograph hands`、`holograph papers` 列出字迹和纸张；`holograph render -h` 看全部选项（上面英文表格里有说明）。
 - 下载慢时，可以在浏览器里打开 [Releases](https://github.com/Feynman724/holograph/releases) 手动下载数据包，再运行 `holograph download --file <数据包>`。
 - 用自己的字迹：交几份 iPad 手写作业 PDF，`holograph profile --pdfs 我的作业/ --name 张三`；字母、数字、符号用收集单补（`holograph sheet --out 收集单/`）。需要 NVIDIA GPU，见 [docs/own-hand.md](docs/own-hand.md)。你的作业、收集单和字迹档案只留在自己的机器上。
-- 能写什么：多行推导、分段函数、矩阵、化学方程式、单位、表格、编号小题、证明、代码，TikZ / pgfplots / circuitikz 画的图会画成手绘的样子，见 [docs/input.md](docs/input.md)。
+- 支持的输入：多行推导、分段函数、矩阵、化学方程式、单位、表格、编号小题、证明、代码，以及 TikZ / pgfplots / circuitikz 等宏包画的图，详见 [docs/input.md](docs/input.md)。
 - **许可**：代码 MIT；预设字迹和符号字形是 CC BY-NC-SA 4.0，仅限非商业使用。依赖库各有许可，其中 PyMuPDF 是 AGPL-3.0，见 [NOTICE.md](NOTICE.md)。数据包里没有 CASIA 的原始数据，只有模型生成的字、MathWriting 的符号笔迹和统计参数。
-- **请诚实使用**：需要本人亲笔书写来证明是自己完成的场合，不要把它的输出当作自己的手写交上去。
+- **请诚实使用**：在要求本人亲笔书写以证明独立完成的场合，不应把本工具的输出当作自己的手写提交。
 
 项目主页和在线演示：<https://blog.oppenheimer123.xyz/projects/holograph/>
 
 ---
 
-<p align="center">⭐ <b>Star</b> it if it helped · 有用的话点个 Star · <a href="https://github.com/Feynman724/holograph/issues">Issues</a></p>
+<p align="center">⭐ <b>Star</b> the repository if it is useful · 有用的话欢迎 Star · <a href="https://github.com/Feynman724/holograph/issues">Issues</a></p>
