@@ -35,12 +35,14 @@ FIG_PRE = r"""\usepackage{tikz}
 \usetikzlibrary{arrows.meta,calc,angles,quotes,decorations.pathreplacing,positioning,shapes}
 """
 CACHE = "data/p8/fig_cache.pkl"
-VERSION = 2          # 2: wider double bonds in chemfig (2pt looked like one thick line by hand)
+VERSION = 4          # 4: white boxes recorded as masks; 3: math with "=" in a key value is braced (l=$t=0$); 2: wider chemfig double bonds
 
 
 def source(tex):
     """what goes into the standalone document for a figure block"""
     t = tex.strip()
+    # a key's value with "=" inside math, as students write it (l=$t=0$), would be split by pgfkeys: brace it
+    t = re.sub(r"(?<=[\w^_<>'\"]=)\$([^${}]*=[^$]*)\$(?=\s*[,\]])", r"{$\1$}", t)
     if re.match(r"\\begin\{(tikzpicture|circuitikz|tikzcd)\}", t) or t.startswith("\\chemfig") or t.startswith("\\schemestart"):
         return t
     if re.match(r"\\begin\{axis\}", t):
@@ -73,11 +75,14 @@ def compile_fig(tex):
         page = pymupdf.open(pdf)[0]
         u = lambda x, y: (x * BP2PT, y * BP2PT)
         glyphs = _merge_hpieces(_merge_pieces(page_glyphs(page, u)))
-        paths = []
+        paths, masks = [], []
         for dr in page.get_drawings():
             fill, col = dr.get("fill"), dr.get("color")
             kind = dr.get("type", "s")
-            if kind == "f" and fill is not None and min(fill) > 0.9:     # white fill: background
+            if kind == "f" and fill is not None and min(fill) > 0.9:     # white fill: a background, not drawn,
+                q = dr["rect"]                                           # but it hides what was drawn before it
+                if max(q.width, q.height) * BP2PT < 60:                  # (a label's white box on an edge)
+                    masks.append({"box": [q.x0 * BP2PT, q.y0 * BP2PT, q.x1 * BP2PT, q.y1 * BP2PT], "after": len(paths)})
                 continue
             pts, polys = [], []
 
@@ -116,7 +121,7 @@ def compile_fig(tex):
                               "fill": kind in ("f", "fs"), "stroke": kind in ("s", "fs"),
                               "width": (dr.get("width") or 0.4) * BP2PT, "kind": "curve" if any(it[0] == "c" for it in dr["items"]) else "line"})
         w, h = page.rect.width * BP2PT, page.rect.height * BP2PT
-    return {"w": w, "h": h, "paths": paths, "glyphs": glyphs}
+    return {"w": w, "h": h, "paths": paths, "glyphs": glyphs, "masks": masks}
 
 
 _MEM = {}
@@ -181,10 +186,36 @@ def _straight_runs(P, tol=0.02):
     return out
 
 
+def _unmasked(fig):
+    """the paths with what later white boxes cover cut out (TikZ draws an edge, then the label's
+    white box over it): -> paths, a path split into pieces where it ran under a box"""
+    masks = fig.get("masks") or []
+    if not masks:
+        return fig["paths"]
+    out = []
+    for i, p in enumerate(fig["paths"]):
+        boxes = [m["box"] for m in masks if m["after"] > i]
+        if not boxes or (p["fill"] and not p["stroke"]):
+            out.append(p)
+            continue
+        P = _resample(p["pts"], 0.4)
+        inside = np.zeros(len(P), bool)
+        for x0, y0, x1, y1 in boxes:
+            inside |= (P[:, 0] > x0 + 0.3) & (P[:, 0] < x1 - 0.3) & (P[:, 1] > y0 + 0.3) & (P[:, 1] < y1 - 0.3)
+        if not inside.any():
+            out.append(p)
+            continue
+        cuts = np.flatnonzero(np.diff(np.r_[1, inside.astype(int), 1]))      # runs of points outside
+        for a, b in zip(cuts[::2], cuts[1::2]):
+            if b - a >= 2:
+                out.append(dict(p, pts=P[a:b], closed=False))
+    return out
+
+
 def hand_paths(fig, k, em, rng, mode="freehand"):
     """the figure's paths as pen strokes in px (k px per pt), y down, origin top left"""
     out = []
-    for p in fig["paths"]:
+    for p in _unmasked(fig):
         P = p["pts"] * k
         size = np.ptp(P, axis=0).max() if len(P) else 0
         if p["fill"] and not p["stroke"]:
@@ -221,6 +252,36 @@ GEOM = 0.7     # geometry: a hand sketches smaller than print
 LABEL = 0.85   # labels: a little smaller than running text, so they keep clear of the lines
 
 
+def labels(glyphs):
+    """split a figure's glyphs into labels: glyphs side by side on one line (a base and its scripts),
+    or stacked tightly, belong together. The formula writer reads its input as one line (scripts hang
+    on the nearest base to their left, what follows a script moves with it), so two labels given to it
+    at once would trade subscripts."""
+    n = len(glyphs)
+    par = list(range(n))
+
+    def find(a):
+        while par[a] != a:
+            par[a] = par[par[a]]
+            a = par[a]
+        return a
+    B = [g["box"] for g in glyphs]
+    for a in range(n):
+        for b in range(a + 1, n):
+            (ax0, ay0, ax1, ay1), (bx0, by0, bx1, by1) = B[a], B[b]
+            h = max(ay1 - ay0, by1 - by0, 1e-6)
+            yov = min(ay1, by1) - max(ay0, by0)            # vertical overlap
+            xgap = max(bx0 - ax1, ax0 - bx1)               # horizontal gap
+            xov = min(ax1, bx1) - max(ax0, bx0)
+            ygap = max(by0 - ay1, ay0 - by1)
+            if (yov > -0.15 * h and xgap < 0.45 * h) or (xov > 0 and ygap < 0.15 * h):
+                par[find(a)] = find(b)
+    groups = {}
+    for i in range(n):
+        groups.setdefault(find(i), []).append(i)
+    return [[glyphs[i] for i in sorted(ix, key=lambda i: B[i][0])] for ix in groups.values()]
+
+
 def draw(fig, writer, em, rng, mode="freehand", max_w=None, max_h=None):
     """-> (strokes in px with origin top left, width, height, missing glyphs). The figure is set so
     that its 10 pt text comes out as large as the page's formulas (em = the formula em, px), shrunk
@@ -237,13 +298,15 @@ def draw(fig, writer, em, rng, mode="freehand", max_w=None, max_h=None):
         h = dict(g)
         x0, y0, x1, y1 = g["box"]
         cx, cy = (x0 + x1) / 2 * k, (y0 + y1) / 2 * k
-        hw, hh = (x1 - x0) / 2 * kt, (y1 - y0) / 2 * kt
+        cjk = 0.82 if g["cp"] >= 0x2E80 else 1.0          # a CJK box is the full em: the ink would touch its neighbours
+        hw, hh = (x1 - x0) / 2 * kt * cjk, (y1 - y0) / 2 * kt * cjk
         h["box"] = [cx - hw, cy - hh, cx + hw, cy + hh]
         gl.append(h)
     missing = []
-    if gl:
-        text, missing = writer.draw(gl, [], em=kt * 10.0, slant=False)
+    for lab in labels(gl):                 # each label on its own: the writer treats what it gets as one formula line
+        text, miss = writer.draw(lab, [], em=kt * 10.0, slant=False)
         strokes += text
+        missing += miss
     if strokes:                            # labels may now reach past the drawing: measure the ink
         P = np.concatenate(strokes)
         lo = P.min(0)

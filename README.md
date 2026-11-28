@@ -60,11 +60,11 @@ Switch the hand with `--hand`: from `neatest` to `hurried`, `round`, `slanted`, 
 
 ## It draws the figures, too
 
-<p align="center"><img src="docs/assets/figure.gif" width="520" alt="A TikZ force diagram drawn stroke by stroke"></p>
+<p align="center"><img src="docs/assets/figure.gif" width="640" alt="Two blocks over a pulley on an incline, with their forces, drawn stroke by stroke from TikZ"></p>
 
-<p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn force diagram, circuit, function plot, tree, commutative diagram and structural formula"></p>
+<p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn common-emitter amplifier, instrumentation amplifier, 3D saddle surface, weighted graph, snake lemma and reaction scheme"></p>
 
-Force diagrams, circuits, function plots, trees, commutative diagrams and structural formulas written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** in your solution are laid out by TeX and redrawn stroke by stroke, labels in the same hand. Draw them freehand (default) or as if with a ruler (`--figure-style ruler`). Pasted images (`![](plot.png)`) go on the page as they are.
+Force diagrams, whole amplifier circuits, 3D surfaces, graphs, commutative diagrams and reaction schemes written with **TikZ, pgfplots, circuitikz, tikz-cd or chemfig** in your solution are laid out by TeX and redrawn stroke by stroke, every label in the same hand. The figures above were drawn straight from [tests/figures/showcase_zh.md](tests/figures/showcase_zh.md). Draw them freehand (default) or as if with a ruler (`--figure-style ruler`). Pasted images (`![](plot.png)`) go on the page as they are.
 
 ## Why not a handwriting font?
 
@@ -157,7 +157,7 @@ Built on [SDT](https://github.com/dailenson/SDT) (Dai et al., CVPR 2023), [MathW
 - 公式、表格、编号由真正的 XeLaTeX 排版，手写只替换字形，不改位置。
 - 每个字都是一段笔尖轨迹，不是字体；同一个字每次写得都不一样。
 - 中文、英文、数字、公式出自同一只手：15 套预设字迹随 `--hand` 切换（最工整、工整、圆润、右斜、连笔、潦草、字大、字小……），也可以建自己的。
-- **图也能画**：解答里用 TikZ、pgfplots、circuitikz、tikz-cd、chemfig 写的受力图、电路图、函数图、树、结构式，会一笔一笔手绘出来，标注也是同一只手；`--figure-style ruler` 画成像用了尺子。
+- **图也能画**：解答里用 TikZ、pgfplots、circuitikz、tikz-cd、chemfig 写的受力图、电路图、函数图、树、结构式，会一笔一笔手绘出来，标注也是同一只手，整张放大电路、三维曲面、蛇引理这种大图也行（源码见 `tests/figures/showcase_zh.md`）；`--figure-style ruler` 画成像用了尺子。
 - 26 种纸张、4 种笔，照片可调桌面、光照、卷边和折痕；用预设字迹只需要 CPU。
 
 **上手**（需要 Python 3.10+ 和 XeLaTeX：TeX Live 或 MacTeX）：
