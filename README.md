@@ -12,6 +12,9 @@ text, formulas and TikZ figures included, as an iPad-style PDF or a photo of pap
 <a href="https://blog.oppenheimer123.xyz/projects/holograph/"><img alt="project page" src="https://img.shields.io/badge/project%20page-live%20demo-2da44e"></a>
 </p>
 
+<p align="center"><a href="https://blog.oppenheimer123.xyz/projects/holograph/#film"><img src="docs/assets/film.jpg" width="760" alt="Watch: the pipeline in 37 seconds (video on the project page)"></a><br>
+<sub>▶ <a href="https://blog.oppenheimer123.xyz/projects/holograph/#film">Watch the 37-second video</a> · <a href="https://blog.oppenheimer123.xyz/projects/holograph/media/film/holograph.mp4">MP4</a></sub></p>
+
 <p align="center"><img src="docs/assets/writing.gif" width="760" alt="One solution written out stroke by stroke in three of the preset hands"></p>
 <p align="center"><img src="docs/assets/figure.gif" width="560" alt="A force diagram written in TikZ, drawn stroke by stroke"></p>
 
@@ -166,6 +169,8 @@ Built on [SDT](https://github.com/dailenson/SDT) (Dai et al., CVPR 2023), [MathW
 ## 中文说明
 
 **Holograph 替你写作业。** 把 Markdown + LaTeX（或 `.tex`）写的解答交给它，神经网络一笔一笔写成手写稿，公式和图也包括在内。输出为 iPad 风格的 PDF，或纸张照片、扫描件。
+
+▶ [37 秒视频](https://blog.oppenheimer123.xyz/projects/holograph/#film)：一条公式从 TeX 排版到手写，再到整页。
 
 现在很多作业没必要自己一笔一笔写：会做的题要再抄一遍，要求手写也只是形式。这一步交给它。
 
