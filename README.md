@@ -47,6 +47,17 @@ You get `out/prob.pdf` (vector strokes, like an iPad export) and `out/prob_1_pho
 
 `tests/courses/` has twenty example homeworks (calculus, linear algebra, probability, physics, chemistry, circuits, …) in Markdown and LaTeX.
 
+### Zero-install with uvx
+
+The wheel already ships the CLI entry point, so you can try Holograph without editing the source:
+
+```bash
+uvx --from git+https://github.com/Feynman724/holograph holograph --version
+uvx --from git+https://github.com/Feynman724/holograph holograph hands
+```
+
+XeLaTeX still has to be installed on your machine, and the first render needs `holograph download` for the ~210 MB preset pack. Under `uvx` that data lives in uv's isolated environment and is lost when the environment is rebuilt. Keep a checkout and set `HOLOGRAPH_HOME` to that directory when you want presets and personal profiles to persist. A PyPI release under a separate name and a user-level data directory are tracked in [#5](https://github.com/Feynman724/holograph/issues/5).
+
 ## Figures
 
 <p align="center"><img src="docs/assets/figures.png" width="860" alt="Hand-drawn common-emitter amplifier, instrumentation amplifier, 3D saddle surface, weighted graph, snake lemma and reaction scheme"></p>
